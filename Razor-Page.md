@@ -35,9 +35,10 @@ Razor page is a new style of ASP.NET applications, introduced in ASP.NET Core. W
 * Empty
 * Web Application
 * Web Application (Modal-View-Controller)
+
 If we choose the second one, then a Razor Page application project is created, for details see [here](https://docs.microsoft.com/en-us/aspnet/core/tutorials/razor-pages/razor-pages-start?view=aspnetcore-2.2&tabs=visual-studio). We can also create Razor Page application using the Empty template (see [here](https://dev.to/azure/creating-the-simplest-possible-aspnet-core-form-with-a-post-method-416g)).
 
-According to ASP.NET Core 2.2 document [here](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/choose-aspnet-framework?view=aspnetcore-2.2), 
+According to Microsoft ([here](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/choose-aspnet-framework?view=aspnetcore-2.2)), 
 
 > Razor Pages is the recommended approach to create a Web UI as of ASP.NET Core 2.x.
 
