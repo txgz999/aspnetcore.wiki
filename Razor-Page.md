@@ -11,7 +11,8 @@ A normal Post action method in MVC would take a parameter of type that represent
 * if it is used by this page alone
   * we can define it inside the code-behind file, or 
   * we can create a sub-folder in the Pages folder for this particular page, in this way, we can define the page template, the code-behind, and the view model, all inside that sub-folder.
-Notice that we cannot do the same way to get parameter populated as post actions do. If we do not use the BindProperty decorator, then we have to grab posted back data from Request.Form.
+
+Notice that we cannot do the same way to get post-back data filled in post action parameters as MVC. If we do not use the BindProperty decorator, then we have to grab post-back data from Request.Form.
 
 Razor Page feature is built on top of ASP.NET MVC, for example the PageResult inherits from ActionResult defined in MVC. 
 * Page vs View
