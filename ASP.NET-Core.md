@@ -1,3 +1,22 @@
+### 03/20/2019
+The output type of an ASP.NET Core project created using the ASP.NET Core Web Application template is Console Application, interesting? That means the entry point of the application is the static Main method. The template adds this method in the Program.cs, but the file name and class name have no special meaning.
+
+    public static void Main(string[] args)
+    {
+
+Within this method, 
+
+    public static void Main(string[] args)
+    {
+        IHostBuilder builder = Host.CreateDefaultBuilder(args)
+                .ConfigureWebHostDefaults(webBuilder =>
+                {
+                    webBuilder.UseStartup<Startup>();
+                });
+        IHost host = builder.Build();
+        host.Run();
+    }
+
 ### 03/20/2019 _ViewImports.cshtml
 
 The_ViewImports.cshtml file in the Pages folder plays similar role as the web.config file in the Views folder in ASP.NET MVC. It may contain
