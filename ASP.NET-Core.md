@@ -1,4 +1,17 @@
-### 03/20/2019
+### 03/21/2019 Startup Class
+
+StartUp class contains two methods:
+* ConfigureServices(IServiceCollection services): 
+this method is called by the runtime when app starts. This is a good place to register services
+* Configure(IApplicationBuilder app, IHostingEnvironment env):
+this method is called by the runtime when app starts. This is a place to register middleware to be used in HTTP request pipeline
+As convention, middleware comes with an extension method for IApplicationBuilder to register it. For example `UseStaticFiles` is an extension method provided by [StaticFileExtensions](https://github.com/aspnet/AspNetCore/blob/master/src/Middleware/StaticFiles/src/StaticFileExtensions.cs) to register the middleware [StaticFileMiddleware](https://github.com/aspnet/AspNetCore/blob/master/src/Middleware/StaticFiles/src/StaticFileMiddleware.cs). Therefore often we see the following line in the Configure method:
+    app.UseStaticFiles();
+but essential it is same as
+    app.UseMiddleware<StaticFileMiddleware>();
+
+### 03/20/2019 Main Method
+
 The output type of an ASP.NET Core project created using the ASP.NET Core Web Application template is Console Application, interesting? That means the entry point of the application is the static Main method. The template adds this method in the Program.cs, but the file name and class name have no special meaning.
 
     public static void Main(string[] args)
