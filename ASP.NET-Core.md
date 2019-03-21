@@ -1,0 +1,42 @@
+### 03/20/2019 _ViewImports.cshtml
+
+The_ViewImports.cshtml file in the Pages folder plays the similar role as the web.config file in the Views folder in ASP.NET MVC. It contains
+* @addTagHelper: make some tag helpers available in all razor pages. The first parameter is the tag helper name or * which means all, the second parameter is the name of the assembly that contains the tag helper (not namespace)
+* @inherits: specify a base class for all classes created from razor page files
+* @namespace: specify the namespace for all classes created from razor page files
+* @inject: use DI to inject object that can be used by all classes created from razor page files
+* @using: to include certain namespaces in the using clause for all classes created from razor page files
+
+### 03/19/2019 TagHelper, TagHelperComponent, and TagHelperComponentTagHelper
+
+Tag helper is invoked by Razor view engine when parsing Razor view content and a match is found to a tag defined as the target of that tag helper.
+
+Tag helper component is not invoked by view engine. It needs a special type of tag helper to invoke it. This special type of tag helper is called tag helper component tag helper. It is a tag helper, so it targets certain tag and is invoked by view engine. It is special in the sense its task, when invoked, is to invoke tag helper components.
+
+ASP.NET Core provides many build-in tag helpers, but it does not provide any tag helper components. It does provide two tag helper component tag helpers, one target head tag, and the other target body tag.
+
+Just like tag helpers, a tag helper component also often targets one particular tag. But unless it targets head or body, which already have corresponding tag helper component tag helpers, it needs a custom tag helper component tag helper targeting that tag to invoke it.
+
+I kind of understand the meaning of tag helper, tag helper component, and tag helper component tag helper, and their relationships. But I still do not see the reason to introduce tag helper component, and if there are situations that tag helper component is more suitable than tag helper.
+
+In order to use a tag helper component, we need to register it with service container, or via razor file or razor page model or controller, first:
+
+    services.AddTransient<ITagHelperComponent, MyTagHelperComponent>();
+
+
+### 03/18/2019
+
+* ASP.NET Core 3: Razor Component
+* ASP.NET Core 2: Razor Page
+* ASP.NET Core 1: New version of MVC: tag helper, model binding, dependency injection
+
+### 06/29/2016 ASP.NET Core 1.0
+ASP.NET Core 1.0 and .NET Core 1.0 were released just a few days ago (6/27) with Visual Studio 2015 Update 3. I downloaded Visual Studio 2015 Community Edition which already contains Update 3, then install .NET Core and ASP.NET Core 1.0 is part of it. Then created my first ASP.NET Core 1.0 web application.
+
+Now the home page is quite fancy, and I found they use a Bootstrap component called Carousel. Also used is the grid layout system from Bootstrap. Pleased with many Bootstrap components. Really like them, and Bootstrap is really a good UX framework that can make a nice interface for a web application in a quick time. 
+
+### Resources
+* Microsoft, [https://docs.microsoft.com/en-us/aspnet/core/?view=aspnetcore-3.0|Introduction to ASP.NET Core]
+* [https://wakeupandcode.com/aspnetcore/#aspnetcore2019|ASP .NET Core 2019 Blog Series]
+* [https://readthedocs.com/projects/aspnet-aspnet/downloads/pdf/latest/|ASP.NET Core 1.0 Documentation (PDF)]
+* Rick Strahl, [https://weblog.west-wind.com/posts/2018/mar/23/creating-an-aspnet-core-markdown-taghelper-and-parser|Creating an ASP.NET Core Markdown TagHelper and Parser]
