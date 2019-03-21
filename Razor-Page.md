@@ -22,7 +22,7 @@ Razor Page feature is built on top of ASP.NET MVC, for example the PageResult in
 * Partial Page vs Partial View
 
 ### 3/5/2019 Razor Page
-Razor page is a new style of ASP.NET applications, introduced in ASP.NET Core 2.0. When we create a new ASP.NET Core Web Application project, there are three templates to choose from
+Razor page is a new style of ASP.NET applications, introduced in ASP.NET Core 2.0. When we create a new ASP.NET Core Web Application project in Visual Studio 2017, there are three templates to choose from
 * Empty
 * Web Application
 * Web Application (Modal-View-Controller)
