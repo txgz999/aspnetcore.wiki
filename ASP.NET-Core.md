@@ -1,7 +1,7 @@
 ### 03/20/2019 _ViewImports.cshtml
 
 The_ViewImports.cshtml file in the Pages folder plays the similar role as the web.config file in the Views folder in ASP.NET MVC. It contains
-* @addTagHelper: make some tag helpers available in all razor pages. The first parameter is the tag helper name or * which means all, the second parameter is the name of the assembly that contains the tag helper (not namespace)
+* @addTagHelper: make some tag helpers available in all razor pages. The first parameter is the tag helper name or \* which means all, the second parameter is the name of the assembly that contains the tag helper (not namespace)
 * @inherits: specify a base class for all classes created from razor page files
 * @namespace: specify the namespace for all classes created from razor page files
 * @inject: use DI to inject object that can be used by all classes created from razor page files
@@ -36,7 +36,7 @@ ASP.NET Core 1.0 and .NET Core 1.0 were released just a few days ago (6/27) with
 Now the home page is quite fancy, and I found they use a Bootstrap component called Carousel. Also used is the grid layout system from Bootstrap. Pleased with many Bootstrap components. Really like them, and Bootstrap is really a good UX framework that can make a nice interface for a web application in a quick time. 
 
 ### Resources
-* Microsoft, [https://docs.microsoft.com/en-us/aspnet/core/?view=aspnetcore-3.0|Introduction to ASP.NET Core]
-* [https://wakeupandcode.com/aspnetcore/#aspnetcore2019|ASP .NET Core 2019 Blog Series]
-* [https://readthedocs.com/projects/aspnet-aspnet/downloads/pdf/latest/|ASP.NET Core 1.0 Documentation (PDF)]
-* Rick Strahl, [https://weblog.west-wind.com/posts/2018/mar/23/creating-an-aspnet-core-markdown-taghelper-and-parser|Creating an ASP.NET Core Markdown TagHelper and Parser]
+* Microsoft, [Introduction to ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/?view=aspnetcore-3.0)
+* [ASP.NET Core 2019 Blog Series](https://wakeupandcode.com/aspnetcore/#aspnetcore2019)
+* [ASP.NET Core 1.0 Documentation (PDF)](https://readthedocs.com/projects/aspnet-aspnet/downloads/pdf/latest/)
+* Rick Strahl, [Creating an ASP.NET Core Markdown TagHelper and Parser](https://weblog.west-wind.com/posts/2018/mar/23/creating-an-aspnet-core-markdown-taghelper-and-parser)
