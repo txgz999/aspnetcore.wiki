@@ -1,15 +1,15 @@
 ### 03/20/2019 _ViewImports.cshtml
 
-The_ViewImports.cshtml file in the Pages folder plays the similar role as the web.config file in the Views folder in ASP.NET MVC. It contains
-* @addTagHelper: make some tag helpers available in all razor pages. The first parameter is the tag helper name or \* which means all, the second parameter is the name of the assembly that contains the tag helper (not namespace)
-* @inherits: specify a base class for all classes created from razor page files
-* @namespace: specify the namespace for all classes created from razor page files
-* @inject: use DI to inject object that can be used by all classes created from razor page files
+The_ViewImports.cshtml file in the Pages folder plays similar role as the web.config file in the Views folder in ASP.NET MVC. It may contain
+* @addTagHelper: make certain tag helpers available in all razor pages. The first parameter is the tag helper name or \*, which means all, the second parameter is the name of the assembly that contains the tag helper (not namespace)
+* @inherits: to specify a base class for all classes created from razor page files
+* @namespace: to specify the namespace for all classes created from razor page files
+* @inject: to use DI to inject object that can be used by all classes created from razor page files
 * @using: to include certain namespaces in the using clause for all classes created from razor page files
 
 ### 03/19/2019 TagHelper, TagHelperComponent, and TagHelperComponentTagHelper
 
-Tag helper is invoked by Razor view engine when parsing Razor view content and a match is found to a tag defined as the target of that tag helper.
+Tag helper is invoked by Razor view engine when it parses the Razor view content and find a match to a tag defined as the target of that tag helper.
 
 Tag helper component is not invoked by view engine. It needs a special type of tag helper to invoke it. This special type of tag helper is called tag helper component tag helper. It is a tag helper, so it targets certain tag and is invoked by view engine. It is special in the sense its task, when invoked, is to invoke tag helper components.
 
