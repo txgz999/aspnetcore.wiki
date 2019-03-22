@@ -81,3 +81,4 @@ Now the home page is quite fancy, and I found they use a Bootstrap component cal
 * [ASP.NET Core 2019 Blog Series](https://wakeupandcode.com/aspnetcore/#aspnetcore2019)
 * [ASP.NET Core 1.0 Documentation (PDF)](https://readthedocs.com/projects/aspnet-aspnet/downloads/pdf/latest/)
 * Rick Strahl, [Creating an ASP.NET Core Markdown TagHelper and Parser](https://weblog.west-wind.com/posts/2018/mar/23/creating-an-aspnet-core-markdown-taghelper-and-parser)
+* [ASP.NET Core Tutorial for Beginners](http://www.webdevelopmenthelp.net/2017/02/asp-net-core-tutorial-beginners.html)
