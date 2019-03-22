@@ -2,9 +2,11 @@
 
 StartUp class contains two methods:
 * ConfigureServices(IServiceCollection services): 
-this method is called by the runtime when app starts. This is a good place to register services
+this method is called by the runtime when app starts. This is the place to register services
 * Configure(IApplicationBuilder app, IHostingEnvironment env):
-this method is called by the runtime when app starts. This is a place to register middleware to be used in HTTP request pipeline
+this method is called by the runtime when app starts. This is the place to register middleware to be used in HTTP request pipeline
+
+As indicated by the name of the class, these two methods are called only once at app startup time.
 
 As convention, middleware comes with an extension method for IApplicationBuilder to register it. For example `UseStaticFiles` is an extension method provided by [StaticFileExtensions](https://github.com/aspnet/AspNetCore/blob/master/src/Middleware/StaticFiles/src/StaticFileExtensions.cs) to register the middleware [StaticFileMiddleware](https://github.com/aspnet/AspNetCore/blob/master/src/Middleware/StaticFiles/src/StaticFileMiddleware.cs). Therefore often we see the following line in the Configure method:
 
