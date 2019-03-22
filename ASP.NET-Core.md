@@ -1,5 +1,7 @@
 ### 03/21/2019 Startup Class
 
+The StarpUp.cs file is the replacement to the Global.asax file used in ASP.NET.
+
 StartUp class contains two methods:
 * ConfigureServices(IServiceCollection services): 
 this method is called by the runtime when app starts. This is the place to register services
