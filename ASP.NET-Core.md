@@ -10,7 +10,10 @@ Views/Web.config | Pages/_ViewImports.cshtml
 Contents | wwwroot/css
 Scripts | wwwroot/js
 
-### 03/24/2019 Main
+### 03/24/2019 Main Method
+
+The output type of an ASP.NET Core project created using the ASP.NET Core Web Application template is Console Application instead of Class Library, interesting? That means the entry point of the application is the static Main method. The ASP.NET Web Application template adds this method in the Program.cs, but the file name and class name have no special meaning.
+
 A typical Programs.cs file contains
 ```csharp
     public static void Main(string[] args)
@@ -57,26 +60,6 @@ but essential it is same as
     app.UseMiddleware<StaticFileMiddleware>();
 ```
 
-### 03/20/2019 Main Method
-
-The output type of an ASP.NET Core project created using the ASP.NET Core Web Application template is Console Application instead of Class Library, interesting? That means the entry point of the application is the static Main method. The template adds this method in the Program.cs, but the file name and class name have no special meaning.
-```csharp
-    public static void Main(string[] args)
-    {
-```
-Within this method, 
-```csharp
-    public static void Main(string[] args)
-    {
-        IHostBuilder builder = Host.CreateDefaultBuilder(args)
-                .ConfigureWebHostDefaults(webBuilder =>
-                {
-                    webBuilder.UseStartup<Startup>();
-                });
-        IHost host = builder.Build();
-        host.Run();
-    }
-```
 ### 03/20/2019 _ViewImports.cshtml
 
 The_ViewImports.cshtml file in the Pages folder plays similar role as the web.config file in the Views folder in ASP.NET MVC. It may contain
