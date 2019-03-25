@@ -47,12 +47,12 @@ but essential it is same as
 ### 03/20/2019 Main Method
 
 The output type of an ASP.NET Core project created using the ASP.NET Core Web Application template is Console Application instead of Class Library, interesting? That means the entry point of the application is the static Main method. The template adds this method in the Program.cs, but the file name and class name have no special meaning.
-
+```csharp
     public static void Main(string[] args)
     {
-
+```
 Within this method, 
-
+```csharp
     public static void Main(string[] args)
     {
         IHostBuilder builder = Host.CreateDefaultBuilder(args)
@@ -63,7 +63,7 @@ Within this method,
         IHost host = builder.Build();
         host.Run();
     }
-
+```
 ### 03/20/2019 _ViewImports.cshtml
 
 The_ViewImports.cshtml file in the Pages folder plays similar role as the web.config file in the Views folder in ASP.NET MVC. It may contain
@@ -86,9 +86,9 @@ Just like tag helpers, a tag helper component also often targets one particular 
 I kind of understand the meaning of tag helper, tag helper component, and tag helper component tag helper, and their relationships. But I still do not see the reason to introduce tag helper component, and if there are situations that tag helper component is more suitable than tag helper.
 
 In order to use a tag helper component, we need to register it with service container, or via razor file or razor page model or controller, first:
-
+```csharp
     services.AddTransient<ITagHelperComponent, MyTagHelperComponent>();
-
+`````
 
 ### 03/18/2019
 
