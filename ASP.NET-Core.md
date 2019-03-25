@@ -11,9 +11,8 @@ The Programs.cs contains
             WebHost.CreateDefaultBuilder(args)
                 .UseStartup<Startup>();
     }
-
+```
 which is can also be written as
-
 ```csharp
     public static void Main(string[] args)
     {
@@ -21,7 +20,7 @@ which is can also be written as
         IWebHost host = hostBuilder.Build();
         host.Run();
     }
-
+```
 where a builder is used to create a host instance, which runs the web application. The ConfigureServices method of the StartUp class is called by the Build method of the builder; whereas the Confogure method of the StartUp class is called by the Run method of the host.
 
 ### 03/21/2019 Startup Class
@@ -37,13 +36,13 @@ this method is called by the runtime when app starts. This is the place to regis
 As indicated by the name of the class, these two methods are called only once at app startup time.
 
 As convention, middleware comes with an extension method for IApplicationBuilder to register it. For example `UseStaticFiles` is an extension method provided by [StaticFileExtensions](https://github.com/aspnet/AspNetCore/blob/master/src/Middleware/StaticFiles/src/StaticFileExtensions.cs) to register the middleware [StaticFileMiddleware](https://github.com/aspnet/AspNetCore/blob/master/src/Middleware/StaticFiles/src/StaticFileMiddleware.cs). Therefore often we see the following line in the Configure method:
-
+```csharp
     app.UseStaticFiles();
-
+```
 but essential it is same as
-
+```csharp
     app.UseMiddleware<StaticFileMiddleware>();
-
+```
 
 ### 03/20/2019 Main Method
 
