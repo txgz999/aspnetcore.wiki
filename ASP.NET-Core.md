@@ -11,7 +11,7 @@ The Programs.cs contains
                 .UseStartup<Startup>();
     }
 ```
-which is can also be written as
+which can also be written as
 ```csharp
     public static void Main(string[] args)
     {
