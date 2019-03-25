@@ -1,5 +1,5 @@
 ### 03/24/2019 Main
-The Programs.cs contains
+A typical Programs.cs file contains
 ```csharp
     public static void Main(string[] args)
         {
@@ -20,7 +20,7 @@ which can also be written as
         host.Run();
     }
 ```
-where a builder is used to create a host instance, which runs the web application. The ConfigureServices method of the StartUp class is called by the Build method of the builder; whereas the Confogure method of the StartUp class is called by the Run method of the host.
+where a builder is used to create a host instance, which runs the web application. The ConfigureServices method of the StartUp class is called by the Build method of the builder; whereas the Configure method of the StartUp class is called by the Run method of the host.
 
 ### 03/21/2019 Startup Class
 
