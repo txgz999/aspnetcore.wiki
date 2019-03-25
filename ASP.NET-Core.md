@@ -43,11 +43,11 @@ The StarpUp.cs file is the replacement to the Global.asax file used in ASP.NET.
 
 StartUp class contains two methods:
 * ConfigureServices(IServiceCollection services): 
-this method is called by the runtime when app starts. This is the place to register services
+this is the place to register services used in the application
 * Configure(IApplicationBuilder app, IHostingEnvironment env):
-this method is called by the runtime when app starts. This is the place to register middleware to be used in HTTP request pipeline
+this is the place to register middleware to be used in HTTP request handling pipeline
 
-As indicated by the name of the class, these two methods are called only once at app startup time.
+As indicated by the name of the class, these two methods are called once only at the application startup time.
 
 One important feature in ASP.NET Core is Dependency Injection (DI), which separates the creating objects and using objects from each other for certain classes (called services). A service provider is responsible to create service instances, and the user of the service does not create service instances, it simply specifies which service is needs, and the service provider would create the service instance for the user. Before a service can be created by the service provider, it needs to be registered with the service provider first. ConfigureServices is the right place to register services. When a class needs to use a service, we can add that service as a parameter to its constructor. Then when an instance of that class is created, a service instance is provided through the constructor. The lifetime of a service instance can be
 
