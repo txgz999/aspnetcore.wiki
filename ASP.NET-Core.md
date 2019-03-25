@@ -1,3 +1,27 @@
+### 03/24/2019 Main
+The Programs.cs contains
+
+    public static void Main(string[] args)
+        {
+            CreateWebHostBuilder(args).Build().Run();
+        }
+
+        public static IWebHostBuilder CreateWebHostBuilder(string[] args) =>
+            WebHost.CreateDefaultBuilder(args)
+                .UseStartup<Startup>();
+    }
+
+which is can also be written as
+
+    public static void Main(string[] args)
+    {
+        IWebHostBuilder hostBuilder = WebHost.CreateDefaultBuilder<Startup>(args);
+        IWebHost host = hostBuilder.Build();
+        host.Run();
+    }
+
+where a builder is used to create a host instance, which runs the web application. The ConfigureServices method of the StartUp class is called by the Build method of the builder; whereas the Confogure method of the StartUp class is called by the Run method of the host.
+
 ### 03/21/2019 Startup Class
 
 The StarpUp.cs file is the replacement to the Global.asax file used in ASP.NET.
@@ -21,7 +45,7 @@ but essential it is same as
 
 ### 03/20/2019 Main Method
 
-The output type of an ASP.NET Core project created using the ASP.NET Core Web Application template is Console Application, interesting? That means the entry point of the application is the static Main method. The template adds this method in the Program.cs, but the file name and class name have no special meaning.
+The output type of an ASP.NET Core project created using the ASP.NET Core Web Application template is Console Application instead of Class Library, interesting? That means the entry point of the application is the static Main method. The template adds this method in the Program.cs, but the file name and class name have no special meaning.
 
     public static void Main(string[] args)
     {
