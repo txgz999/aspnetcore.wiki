@@ -1,7 +1,7 @@
 ### 03/24/2019 Main
 The Programs.cs contains
 
-```ruby
+```csharp
     public static void Main(string[] args)
         {
             CreateWebHostBuilder(args).Build().Run();
@@ -14,6 +14,7 @@ The Programs.cs contains
 
 which is can also be written as
 
+```csharp
     public static void Main(string[] args)
     {
         IWebHostBuilder hostBuilder = WebHost.CreateDefaultBuilder<Startup>(args);
