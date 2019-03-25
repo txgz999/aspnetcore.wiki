@@ -49,7 +49,11 @@ this method is called by the runtime when app starts. This is the place to regis
 
 As indicated by the name of the class, these two methods are called only once at app startup time.
 
-One important feature in ASP.NET Core is Dependency Injection (DI), which separate the creating objects and using objects independent to each other for the certain classes (called services). A service provider is responsible to create service instances, and the user of the service does not create service instances. Before a service can be created by the service provider, we need to register it with the service provider first. ConfigureServices is the right place to register services.
+One important feature in ASP.NET Core is Dependency Injection (DI), which separate the creating objects and using objects independent to each other for the certain classes (called services). A service provider is responsible to create service instances, and the user of the service does not create service instances. Before a service can be created by the service provider, we need to register it with the service provider first. ConfigureServices is the right place to register services. A service class often becomes a parameter to a class constructor, then when an instance of that class is created, a service instance is provided by through its constructor. The lifetime of a service instance can be
+
+* singleton: one instance for the whole application
+* scoped: one instance for each http request
+* transient: one new instance created each time being used
 
 As convention, middleware comes with an extension method for IApplicationBuilder to register it. For example `UseStaticFiles` is an extension method provided by [StaticFileExtensions](https://github.com/aspnet/AspNetCore/blob/master/src/Middleware/StaticFiles/src/StaticFileExtensions.cs) to register the middleware [StaticFileMiddleware](https://github.com/aspnet/AspNetCore/blob/master/src/Middleware/StaticFiles/src/StaticFileMiddleware.cs). Therefore often we see the following line in the Configure method:
 ```csharp
