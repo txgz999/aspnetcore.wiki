@@ -1,3 +1,15 @@
+### 03/24/2019
+
+A comparison of web application structure in VS2010 and VS2019:
+
+VS2010 ASP.NET MVC Web Application | VS2019 ASP.NET Web Application
+---------------------------------- | ------------------------------
+Web.config | appsettings.json
+Global.asax.cs | Startup.cs
+Views/Web.config | Pages/_ViewImports.cshtml
+Contents | wwwroot/css
+Scripts | wwwroot/js
+
 ### 03/24/2019 Main
 A typical Programs.cs file contains
 ```csharp
