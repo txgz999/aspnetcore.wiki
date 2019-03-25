@@ -55,6 +55,12 @@ One important feature in ASP.NET Core is Dependency Injection (DI), which separa
 * scoped: one instance for each http request
 * transient: one new instance created each time being used
 
+The `services` object contains methods like `AddSingleton`, `AddScoped`, `AddTransient` to register services, e.g.
+```csharp
+   services.AddTransient<MyService>();
+```
+But often we would see methods with name like `AddMvc`, they are methods that registered a group of services together. Even before the ConfigureServices in StartUp class is called,  there are already many services registered with service provider, since they are registered by the `CreateDefaultBuilder` method called in Program.cs. There are no special requirement for a class to become service, except it should have only one public constructor. That requirement is natural since otherwise the service provider have no way to know which constructor should be used to create the service instance. That constructor can have parameters of type that belongs to other service classes or interfaces. 
+
 As convention, middleware comes with an extension method for IApplicationBuilder to register it. For example `UseStaticFiles` is an extension method provided by [StaticFileExtensions](https://github.com/aspnet/AspNetCore/blob/master/src/Middleware/StaticFiles/src/StaticFileExtensions.cs) to register the middleware [StaticFileMiddleware](https://github.com/aspnet/AspNetCore/blob/master/src/Middleware/StaticFiles/src/StaticFileMiddleware.cs). Therefore often we see the following line in the Configure method:
 ```csharp
     app.UseStaticFiles();
