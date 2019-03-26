@@ -13,7 +13,7 @@ Web.config | appsettings.json
 
 ### 03/24/2019 Main Method
 
-The output type of an ASP.NET Core project created using the ASP.NET Core Web Application template is Console Application instead of Class Library, interesting? That means the entry point of the application is the static Main method. The ASP.NET Web Application template adds this method in the Program.cs, but the file name and class name have no special meaning.
+The output type of an ASP.NET Core project created using the ASP.NET Core Web Application template is Console Application instead of Class Library, interesting? That means the entry point of the application is the static Main method. The ASP.NET Web Application template adds this method in the Program.cs, but the file name and class name can be anything.
 
 A typical Programs.cs file contains
 ```csharp
