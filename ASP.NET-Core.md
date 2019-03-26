@@ -2,6 +2,8 @@
 
 A comparison of web application structure in VS2010 and VS2019:
 
+![VS2019 Razor Page Project](VS2019RazorPage.png)
+
 VS2010 ASP.NET MVC Web Application | VS2019 ASP.NET Web Application
 ---------------------------------- | ------------------------------
 Web.config | appsettings.json
