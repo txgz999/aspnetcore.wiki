@@ -5,11 +5,11 @@ A comparison of web application structure in VS2010 and VS2019:
 VS2010 ASP.NET MVC Web Application | VS2019 ASP.NET Web Application
 ---------------------------------- | ------------------------------
 ![VS2010 MVC4 Project](https://raw.githubusercontent.com/txgz999/aspnetcore/master/VS2010MVC4Basic.png) | ![VS2019 Razor Page Project](https://raw.githubusercontent.com/txgz999/aspnetcore/master/VS2019RazorPage.png)
-Web.config | appsettings.json
-Global.asax.cs | Startup.cs
-Views/Web.config | Pages/_ViewImports.cshtml
 Contents | wwwroot/css
 Scripts | wwwroot/js
+Views/Web.config | Pages/_ViewImports.cshtml
+Global.asax.cs | Startup.cs
+Web.config | appsettings.json
 
 ### 03/24/2019 Main Method
 
