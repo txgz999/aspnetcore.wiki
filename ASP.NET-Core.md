@@ -2,7 +2,8 @@
 
 A comparison of web application structure in VS2010 and VS2019:
 
-![VS2019 Razor Page Project](https://raw.githubusercontent.com/txgz999/aspnetcore/master/VS2019RazorPage.png)
+![](https://raw.githubusercontent.com/txgz999/aspnetcore/master/VS2019RazorPage.png)
+![](VS2010MVC4Basic.png?raw=true)
 
 VS2010 ASP.NET MVC Web Application | VS2019 ASP.NET Web Application
 ---------------------------------- | ------------------------------
