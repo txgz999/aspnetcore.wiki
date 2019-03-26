@@ -65,7 +65,7 @@ As convention, middleware comes with an extension method for IApplicationBuilder
 ```csharp
 app.UseStaticFiles();
 ```
-but essential it is same as
+but essentially it is same as
 ```csharp
 app.UseMiddleware<StaticFileMiddleware>();
 ```
