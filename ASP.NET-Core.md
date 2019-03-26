@@ -17,15 +17,14 @@ The output type of an ASP.NET Core project created using the ASP.NET Core Web Ap
 
 A typical Programs.cs file contains
 ```csharp
-    public static void Main(string[] args)
-        {
-            CreateWebHostBuilder(args).Build().Run();
-        }
+public static void Main(string[] args)
+{
+    CreateWebHostBuilder(args).Build().Run();
+}
 
-        public static IWebHostBuilder CreateWebHostBuilder(string[] args) =>
-            WebHost.CreateDefaultBuilder(args)
-                .UseStartup<Startup>();
-    }
+public static IWebHostBuilder CreateWebHostBuilder(string[] args) =>
+    WebHost.CreateDefaultBuilder(args)
+           .UseStartup<Startup>();
 ```
 which can also be written as
 ```csharp
