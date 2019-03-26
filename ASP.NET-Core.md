@@ -28,12 +28,12 @@ public static IWebHostBuilder CreateWebHostBuilder(string[] args) =>
 ```
 which can also be written as
 ```csharp
-    public static void Main(string[] args)
-    {
-        IWebHostBuilder hostBuilder = WebHost.CreateDefaultBuilder<Startup>(args);
-        IWebHost host = hostBuilder.Build();
-        host.Run();
-    }
+public static void Main(string[] args)
+{
+    IWebHostBuilder hostBuilder = WebHost.CreateDefaultBuilder<Startup>(args);
+    IWebHost host = hostBuilder.Build();
+    host.Run();
+}
 ```
 where a builder is used to create a host instance, which runs the web application. The ConfigureServices method of the StartUp class is called by the Build method of the builder; whereas the Configure method of the StartUp class is called by the Run method of the host.
 
@@ -57,17 +57,17 @@ One important feature in ASP.NET Core is Dependency Injection (DI), which separa
 
 The `services` object contains methods like `AddSingleton`, `AddScoped`, `AddTransient` to register services, e.g.
 ```csharp
-   services.AddTransient<MyService>();
+services.AddTransient<MyService>();
 ```
 But often we would see methods with other name like `AddMvc`, they are methods that registers a group of services together. `AddMvc` registers over 150 service classes to the service provider. Even before the ConfigureServices in StartUp class is called,  there are already many services registered with service provider, since they are registered by the `CreateDefaultBuilder` method called in Program.cs. There are no special requirement for a class to become service, except it should have only one public constructor. That requirement is natural since otherwise the service provider have no way to know which constructor should be used to create the service instance. That constructor can have parameters of type that belongs to other service classes or interfaces. 
 
 As convention, middleware comes with an extension method for IApplicationBuilder to register it. For example `UseStaticFiles` is an extension method provided by [StaticFileExtensions](https://github.com/aspnet/AspNetCore/blob/master/src/Middleware/StaticFiles/src/StaticFileExtensions.cs) to register the middleware [StaticFileMiddleware](https://github.com/aspnet/AspNetCore/blob/master/src/Middleware/StaticFiles/src/StaticFileMiddleware.cs). Therefore often we see the following line in the Configure method:
 ```csharp
-    app.UseStaticFiles();
+app.UseStaticFiles();
 ```
 but essential it is same as
 ```csharp
-    app.UseMiddleware<StaticFileMiddleware>();
+app.UseMiddleware<StaticFileMiddleware>();
 ```
 
 ### 03/20/2019 _ViewImports.cshtml
@@ -93,7 +93,7 @@ I kind of understand the meaning of tag helper, tag helper component, and tag he
 
 In order to use a tag helper component, we need to register it with service container, or via razor file or razor page model or controller, first:
 ```csharp
-    services.AddTransient<ITagHelperComponent, MyTagHelperComponent>();
+services.AddTransient<ITagHelperComponent, MyTagHelperComponent>();
 `````
 
 ### 03/18/2019
