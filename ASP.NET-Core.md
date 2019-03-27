@@ -11,6 +11,9 @@ Views/Web.config | Pages/_ViewImports.cshtml
 Global.asax.cs | Startup.cs
 Web.config | appsettings.json
 
+wwwroot is called the www root folder, which is the place to hold static resources such as javascript files, css files and images. This approach makes it easy to serve static files differently than dynamic files. In the old structure, javascript files, and css/image files are stored in separate folders, which would prompt to split a content of a third party library into different folders. Now a library that contains javascript files and css/image files are prompted to store together under a sub folder of wwwroot/lib, I think it is a good change.
+
+
 ### 03/24/2019 Main Method
 
 The output type of an ASP.NET Core project created using the ASP.NET Core Web Application template is Console Application instead of Class Library, interesting? That means the entry point of the application is the static Main method. The ASP.NET Web Application template adds this method in the Program.cs, but the file name and class name can be anything.
