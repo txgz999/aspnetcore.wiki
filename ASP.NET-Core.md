@@ -11,7 +11,7 @@ Views/Web.config | Pages/_ViewImports.cshtml
 Global.asax.cs | Startup.cs
 Web.config | appsettings.json
 
-wwwroot is called the www root folder, which is the place to hold static resources such as javascript files, css files and images. This approach makes it easy to serve static files differently than dynamic files. In the old structure, javascript files, and css/image files are stored in separate folders, which would prompt to split a content of a third party library into different folders. Now a library that contains javascript files and css/image files are prompted to store together under a sub folder of wwwroot/lib, I think it is a good change.
+wwwroot is called the www root folder, which is the place to hold static resources such as javascript files, css files and images. This approach makes it easy to serve static files differently than dynamic files. In the old structure, javascript files, and css/image files are stored in separate folders, which would prompt to split a content of a third party library into different folders. Now a library that contains javascript files and css/image files are prompted to store together under a sub folder of wwwroot/lib, I think it is a good change. This folder is also the proper place to store client-side SPA files.
 
 
 ### 03/24/2019 Main Method
