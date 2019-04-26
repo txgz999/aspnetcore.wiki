@@ -1,10 +1,5 @@
 ### 03/24/2019 Web Application Project Structure
 
-ASP.NET Worker Process | Web Server (IIS)
----------------------- | ----------------
-Http Handler | ISAPI Extension
-Http Module | ISAPI Filter
-
 A comparison of web application structure in VS2010 and VS2019:
 
 VS2010 ASP.NET MVC Web Application | VS2019 ASP.NET Web Application
