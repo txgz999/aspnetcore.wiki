@@ -1,15 +1,15 @@
 ### .NET Core CLI
 
 Visual Studio is not the only way to create ASP.NET Core applications, we can also create and run them in command line using the .NET Core Command-Line Interface (CLI), see [Tutorial: Get started with ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/getting-started/?view=aspnetcore-2.2&tabs=windows).
-* open cmd, and navigate the the parent folder that you want to have the new application folder
-* assuming we can the new application folder name to be myapp, run {{dotnet new webapp -o myapp}}
+* open cmd and navigate to the parent folder that you want to hold the new application folder
+* assuming we want the new application folder name to be myapp, run {{dotnet new webapp -o myapp}}
 * do either of the following:
-  * by default this application runs in https only at https://localhost:5001, to make it to work, run {`dotnet dev-certs https --trust`
+  * by default this application runs in https only at https://localhost:5001, which requires to configure using `dotnet dev-certs https --trust`
   * if we want this application to run in http at http://localhost:5000, then comment out the line `app.UseHttpsRedirection();` in Startup.cs
 * to start the web server, run `dotnet new`
-* then we can access the web site the url listed previously
+* then we can access the web site through the url listed previously
 
-### Host ASP.NET Core Application in IIS
+### Host in IIS
 
 Starting with version 2.2, ASP.NET Core Application that uses .NET Core framework can run in-process in IIS, i.e. running in an IIS Worker Process. In-process runs faster and is recommended. For details see
 * Rick Strahl, [ASP.NET Core In Process Hosting on IIS with ASP.NET Core 2.2](https://weblog.west-wind.com/posts/2019/Mar/16/ASPNET-Core-Hosting-on-IIS-with-ASPNET-Core-22).
