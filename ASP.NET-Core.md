@@ -1,3 +1,49 @@
+### .NET Core CLI
+
+Visual Studio is not the only way to create ASP.NET Core applications, we can also create and run them in command line using the .NET Core Command-Line Interface (CLI), see [Tutorial: Get started with ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/getting-started/?view=aspnetcore-2.2&tabs=windows).
+* open cmd, and navigate the the parent folder that you want to have the new application folder
+* assuming we can the new application folder name to be myapp, run {{dotnet new webapp -o myapp}}
+* do either of the following:
+  * by default this application runs in https only at https://localhost:5001, to make it to work, run {`dotnet dev-certs https --trust`
+  * if we want this application to run in http at http://localhost:5000, then comment out the line `app.UseHttpsRedirection();` in Startup.cs
+* to start the web server, run `dotnet new`
+* then we can access the web site the url listed previously
+
+### Host ASP.NET Core Application in IIS
+
+Starting with version 2.2, ASP.NET Core Application that uses .NET Core framework can run in-process in IIS, i.e. running in an IIS Worker Process. In-process runs faster and is recommended. For details see
+* Rick Strahl, [ASP.NET Core In Process Hosting on IIS with ASP.NET Core 2.2](https://weblog.west-wind.com/posts/2019/Mar/16/ASPNET-Core-Hosting-on-IIS-with-ASPNET-Core-22).
+
+In order to support ASP.NET Core in IIS, we need to install Microsoft .NET Core 2.2.5 Windows Server Hosting, which can be downloaded from
+* [.NET Core 2.2 Runtime & Hosting Bundle for Windows (v2.2.5)](https://dotnet.microsoft.com/download/thank-you/dotnet-runtime-2.2.5-windows-hosting-bundle-installer)
+following the instruction [https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/?view=aspnetcore-2.2](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/?view=aspnetcore-2.2). This installation adds ASP.NET Core Module to IIS (i.e. add a wildcard mapping to the AspNetCoreModuleV2 module). Remember to restart IIS after the installation.
+
+When we set up an application pool for an ASP.NET Core application, make sure to choose "No Managed Code" in the Managed CLR version field. The Managed pipeline mode field can be set to either Classic or Integrated, and I guess that choice makes no difference.
+
+After we have the application pool, we can add an Application using that application pool and pointing to a local folder, then within VS2017, we can publish the application to this folder. Notice that
+* a web.config file is generated in the application root folder
+* application dlls are now in the root application folder, i.e. there are no more bin folder
+* the static file folder (a.k.a. web folder) wwwroot in project is copied to the wwwroot subfolder in the application folder
+
+A setting in the project file determines if the application needs to run in-process or out-of-process.
+```xml
+<PropertyGroup>
+  <TargetFramework>netcoreapp2.2</TargetFramework>
+  <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
+</PropertyGroup>
+```
+
+The default value is out-of-process. But when we create ASP.NET Core 2.2 application, the project file contains the in-process value, so if we need in-process, we have no need to change it. This value is copied to web.config during deployment.
+```xml
+<system.webServer>
+  <handlers>
+    <add name="aspNetCore" path="*" verb="*" modules="AspNetCoreModuleV2" resourceType="Unspecified" />
+  </handlers>
+  <aspNetCore processPath="dotnet" arguments=".\InProcessTest.dll" stdoutLogEnabled="false" stdoutLogFile=".\logs\stdout" hostingModel="InProcess" />
+</system.webServer>
+```
+For meaning of these attributes and more, see [https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/aspnet-core-module?view=aspnetcore-2.2](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/aspnet-core-module?view=aspnetcore-2.2).
+
 ### 03/24/2019 Web Application Project Structure
 
 A comparison of web application structure in VS2010 and VS2019:
