@@ -62,7 +62,7 @@ wwwroot is called the www root folder, which is the place to hold static resourc
 
 ### 03/24/2019 Main Method
 
-The output type of an ASP.NET Core project created using the ASP.NET Core Web Application template is Console Application instead of Class Library, interesting? That means the entry point of the application is the static Main method. The ASP.NET Web Application template adds this method in the Program.cs, but the file name and class name can be anything.
+The output type of an ASP.NET Core project created using the ASP.NET Core Web Application template is Console Application instead of Class Library (but the output is still a .dll not .exe normally, see the discussion at https://stackoverflow.com/questions/44038847/ and https://stackoverflow.com/questions/44074121/), interesting? That means the entry point of the application is the static Main method. The ASP.NET Web Application template adds this method in the Program.cs, but the file name and class name can be anything.
 
 A typical Programs.cs file contains
 ```csharp
