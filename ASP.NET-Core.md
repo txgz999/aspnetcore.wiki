@@ -2,12 +2,12 @@
 
 Visual Studio is not the only way to create ASP.NET Core applications, we can also create and run them in command line using the .NET Core Command-Line Interface (CLI), see [Tutorial: Get started with ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/getting-started/?view=aspnetcore-2.2&tabs=windows).
 * open cmd and navigate to the parent folder that you want to hold the new application folder
-* assuming we want the new application folder name to be myapp, run {{dotnet new webapp -o myapp}}
+* assuming we want the new application folder name to be myapp, run `dotnet new webapp -o myapp`
 * do either of the following:
   * by default this application runs in https only at https://localhost:5001, which requires to configure using `dotnet dev-certs https --trust`
   * if we want this application to run in http at http://localhost:5000, then comment out the line `app.UseHttpsRedirection();` in Startup.cs
-* to start the web server, run `dotnet new`
-* then we can access the web site through the url listed previously
+* to start the web server, run `dotnet run`
+* then we can access the web site through an url listed previously
 
 ### Host in IIS
 
