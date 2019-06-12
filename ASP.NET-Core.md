@@ -42,7 +42,7 @@ The default value is out-of-process. But when we create an ASP.NET Core 2.2 appl
   <aspNetCore processPath="dotnet" arguments=".\InProcessTest.dll" stdoutLogEnabled="false" stdoutLogFile=".\logs\stdout" hostingModel="InProcess" />
 </system.webServer>
 ```
-For meaning of these attributes and more, see https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/aspnet-core-module?view=aspnetcore-2.2].
+For meaning of these attributes and more, see https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/aspnet-core-module?view=aspnetcore-2.2.
 
 ### 03/24/2019 Web Application Project Structure
 
