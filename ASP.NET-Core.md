@@ -11,7 +11,7 @@ Visual Studio is not the only way to create ASP.NET Core applications, we can al
 
 ### Host in IIS
 
-Starting with version 2.2, ASP.NET Core Application that uses .NET Core framework can run in-process in IIS, i.e. running in an IIS Worker Process. In-process runs faster and is recommended. For details see
+Starting with version 2.2, ASP.NET Core Application that uses .NET Core framework can run in-process in IIS, i.e. running inside an IIS Worker Process. In-process runs faster and is recommended. For details see
 * Rick Strahl, [ASP.NET Core In Process Hosting on IIS with ASP.NET Core 2.2](https://weblog.west-wind.com/posts/2019/Mar/16/ASPNET-Core-Hosting-on-IIS-with-ASPNET-Core-22).
 
 In order to support ASP.NET Core in IIS, we need to install Microsoft .NET Core 2.2.5 Windows Server Hosting, which can be downloaded from
@@ -33,7 +33,7 @@ A setting in the project file determines if the application needs to run in-proc
 </PropertyGroup>
 ```
 
-The default value is out-of-process. But when we create ASP.NET Core 2.2 application, the project file contains the in-process value, so if we need in-process, we have no need to change it. This value is copied to web.config during deployment.
+The default value is out-of-process. But when we create an ASP.NET Core 2.2 application, the project file contains the in-process value, so if we want to use in-process, there is no need to change the project file. This value is copied to web.config during deployment.
 ```xml
 <system.webServer>
   <handlers>
@@ -42,7 +42,7 @@ The default value is out-of-process. But when we create ASP.NET Core 2.2 applica
   <aspNetCore processPath="dotnet" arguments=".\InProcessTest.dll" stdoutLogEnabled="false" stdoutLogFile=".\logs\stdout" hostingModel="InProcess" />
 </system.webServer>
 ```
-For meaning of these attributes and more, see [https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/aspnet-core-module?view=aspnetcore-2.2](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/aspnet-core-module?view=aspnetcore-2.2).
+For meaning of these attributes and more, see https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/aspnet-core-module?view=aspnetcore-2.2].
 
 ### 03/24/2019 Web Application Project Structure
 
